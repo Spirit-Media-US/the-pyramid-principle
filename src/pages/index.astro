@@ -28,13 +28,7 @@ const heroDesktop = srcW(HERO, 1000);
 const heroDims = dims(HERO);
 
 // Retailer logos with destination links (same set the original uses)
-const RETAILERS = [
-  { file: 'Barnes-Noble-Logo-1-1024x576.png',                                                                   name: 'Barnes & Noble',  href: 'https://www.barnesandnoble.com/' },
-  { file: 'Books-A-Million_logo.png',                                                                           name: 'Books-A-Million', href: 'https://www.booksamillion.com/' },
-  { file: '66df2a7dd732dd581f52b748_Bookshop-Logo-Wide-removebg-preview-1024x154.png',                          name: 'Bookshop.org',    href: 'https://bookshop.org/' },
-  { file: 'thriftbooks-logo_orig-removebg-preview-e1728065953313.png',                                          name: 'ThriftBooks',     href: 'https://www.thriftbooks.com/' },
-  { file: 'Walmart-Logo.wine_-1024x683.png',                                                                    name: 'Walmart',         href: 'https://www.walmart.com/' },
-];
+const TBL_HREF = 'https://thebelieverslibrary.com/books/the-pyramid-principle';
 
 // Hand-rendered blocks 0..89 — every block on the homepage. StructuredPage
 // would render anything past this; restBlocks is empty.
@@ -172,13 +166,9 @@ const BLOG_CARDS = (_latestBlogPosts as any[]).map((p) => {
         <p class="hero-p">The Pyramid Principle is based on the true and never before told story of Hall-of-Famer John Vallely.</p>
         <p class="hero-p">Join generous partners in sharing courage with families fighting cancer. Together, let's empower them with victory over cancer. Give Courage at aGiftofCourage.org All gifts tax deductible. Every contribution makes a real difference in lifting spirits, bringing courage, and empowering victory over cancer.</p>
 
-        <h2 class="hero-h2">Available Everywhere Books are Sold!</h2>
+        <h2 class="hero-h2">Available at The Believers Library!</h2>
         <div class="hero-retailer-grid">
-          {RETAILERS.map(r => (
-            <a href={r.href} target="_blank" rel="noopener noreferrer" aria-label={r.name} class="retailer-card">
-              <img src={srcW(r.file, 240)} alt={r.name} width="240" height="80" loading="lazy" decoding="async" />
-            </a>
-          ))}
+          <a href={TBL_HREF} target="_blank" rel="noopener noreferrer" class="retailer-card retailer-card-tbl">The Believers Library</a>
         </div>
 
         <p class="hero-ltm"><strong>Limited Time Only!</strong> Register your order number and receive a FREE copy of</p>
@@ -680,6 +670,7 @@ const BLOG_CARDS = (_latestBlogPosts as any[]).map((p) => {
     aspect-ratio: 4 / 3;
     transition: border-color 0.15s ease;
   }
+  .retailer-card-tbl { grid-column: 1 / -1; font-weight: 700; justify-content: center; text-align: center; }
   .retailer-card:hover { border-color: var(--color-ink); text-decoration: none; }
   .retailer-card img {
     /* Fixed display size pre-load so layout doesn't shift when the logo
