@@ -1,10 +1,13 @@
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
+// Amazon Associates tag on every Amazon link (Kevin 2026-11-29 L3395 + L3397). Vendored copy of the master in
+// /home/deploy/bin/smp-amazon-link — refresh with `smp-amazon-link install .`, never edit it here.
+import smpAmazonAssociates from "./scripts/smp-amazon-link/astro.mjs";
 
 export default defineConfig({
   site: 'https://thepyramidprinciple.com',
-  integrations: [
+  integrations: [smpAmazonAssociates(), 
     sitemap({
       serialize(item) {
         const today = new Date().toISOString();
